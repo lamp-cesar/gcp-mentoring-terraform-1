@@ -8,13 +8,21 @@ terraform {
 }
 
 provider "google" {
-  project = "gcp-mentoring-sandbox-473219"
+  project = var.project_id
   region  = "us-central1"
   zone    = "us-central1-a"
 }
 
-resource "google_storage_bucket" "demo_bucket" {
-  name          = "meu-demo-bucket-123456"
-  location      = "US"
-  force_destroy = true
+module "iam" {
+  source      = "./modules/iam"
+  project_id  = var.project_id
+}
+
+#Apenas Para a Aula
+module "billing" {
+  source             = "./modules/billing"
+  project_id = "gcp-mentoring-sandbox-001"
+  project_name = "sandbox-aula"
+  billing_account_id = var.billing_account_id
+  user_emails = ["luimassapontes@gmail.com", "lamp@cesar.org.br"]
 }
