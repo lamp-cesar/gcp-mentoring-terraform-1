@@ -18,3 +18,14 @@ resource "google_project_iam_member" "user_editor" {
   member  = "user:lamp@cesar.org.br"
 }
 
+resource "google_project_iam_member" "user_editor_fff" {
+  project = var.project_id
+  role    = "roles/editor"
+  member  = "user:fff@cesar.org.br"
+}
+
+resource "google_project_iam_member" "user_editor_cadu" {
+  project = var.project_id
+  role    = "roles/editor"
+  member  = "user:cebms@cesar.org.br"
+}
